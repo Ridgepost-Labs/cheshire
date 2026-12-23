@@ -1,0 +1,74 @@
+{
+  "name": "cheshire",
+  "productName": "Cheshire",
+  "version": "1.1.2",
+  "description": "Invisible AI screen companion. Press a hotkey, capture your screen, stream an answer from your own model. No quotas, no account.",
+  "main": "src/main.js",
+  "author": "Ridgepost Labs",
+  "homepage": "https://github.com/Ridgepost-Labs/cheshire",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ridgepost-Labs/cheshire.git"
+  },
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "start:linux": "electron . --no-sandbox",
+    "icons": "node scripts/make-icons.js",
+    "test": "node tests/test-markdown.js && node tests/test-security.js && node tests/test-providers.js",
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:linux": "electron-builder --linux --publish never",
+    "dist:mac": "electron-builder --mac --publish never"
+  },
+  "build": {
+    "appId": "net.ridgepost-labs.cheshire",
+    "productName": "Cheshire",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "http://localhost:9/updates"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "src/assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Cheshire"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "icon": "src/assets/icon.png",
+      "maintainer": "Ridgepost Labs <RPL@ridgepost-labs.net>",
+      "synopsis": "Invisible AI screen companion"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.productivity",
+      "icon": "src/assets/icon.png"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "katex": "^0.19.1"
+  }
+}

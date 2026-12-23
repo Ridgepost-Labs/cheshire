@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Cheshire</title>
+    <link rel="stylesheet" href="../vendor/katex/katex.min.css" />
+    <link rel="stylesheet" href="./overlay.css" />
+  </head>
+  <body>
+    <div id="shell">
+      <header id="dragbar">
+        <div class="brand">
+          <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="1" y="1" width="30" height="30" rx="9" fill="#0c1526" stroke="#2c4472" />
+            <path d="M5 16.4c3.4-5.2 7.9-7.8 11-7.8s7.6 2.6 11 7.8c-3.4 4.6-7.9 6.9-11 6.9s-7.6-2.3-11-6.9Z" fill="#e8f3ff" />
+            <circle cx="16.6" cy="16.2" r="4.9" fill="#1ec8ea" />
+            <circle cx="16.6" cy="16.2" r="2.3" fill="#081120" />
+            <circle cx="15.1" cy="14.7" r="1" fill="#ffffff" />
+          </svg>
+          <span class="name">Cheshire</span>
+          <span class="status"><i class="dot"></i><span id="statusText">Ready</span></span>
+        </div>
+        <div class="actions">
+          <button id="btn-ghost" class="icon-btn" aria-label="Toggle click-through mode" title="Click-through mode — let clicks pass through to the app underneath">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7v4.2c0 1.2-.4 2-1.2 2.9-.5.6-.1 1.4.6 1.4h15.2c.7 0 1.1-.8.6-1.4-.8-.9-1.2-1.7-1.2-2.9V10a7 7 0 0 0-7-7Zm-2.6 17.2a2.7 2.7 0 0 0 5.2 0" /></svg>
+          </button>
+          <button id="btn-reset" class="icon-btn" aria-label="New chat" title="New chat">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4.5V8h3.5" /></svg>
+          </button>
+          <button id="btn-settings" class="icon-btn" aria-label="Settings" title="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" /></svg>
+          </button>
+          <button id="btn-hide" class="icon-btn" aria-label="Hide overlay" title="Hide overlay">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="banner" class="banner hidden"></div>
+
+      <main id="scroller">
+        <div id="empty" class="empty">
+          <svg class="empty-logo" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="1" y="1" width="30" height="30" rx="9" fill="#0c1526" stroke="#2c4472" />
+            <path d="M5 16.4c3.4-5.2 7.9-7.8 11-7.8s7.6 2.6 11 7.8c-3.4 4.6-7.9 6.9-11 6.9s-7.6-2.3-11-6.9Z" fill="#e8f3ff" />
+            <circle cx="16.6" cy="16.2" r="4.9" fill="#1ec8ea" />
+            <circle cx="16.6" cy="16.2" r="2.3" fill="#081120" />
+            <circle cx="15.1" cy="14.7" r="1" fill="#ffffff" />
+          </svg>
+          <h2>Only you can see it.</h2>
+          <p id="emptyLead">Capture your screen and get an answer from your own model.</p>
+          <div id="emptyKeys" class="empty-keys"></div>
+        </div>
+        <div id="list"></div>
+      </main>
+
+      <footer id="footer">
+        <div id="capturing" class="capturing hidden"><span class="spinner"></span><span>Reading your screen…</span></div>
+        <div class="composer">
+          <button id="btn-capture" class="round-btn capture" aria-label="Capture screen and answer" title="Capture screen &amp; answer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1-1.6A1 1 0 0 1 9.5 4h5a1 1 0 0 1 .8.4l1 1.6h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-8Z" /><circle cx="12" cy="12.4" r="3.1" /></svg>
+          </button>
+          <textarea id="input" rows="1" placeholder="Ask a follow-up about this screen…" spellcheck="false"></textarea>
+          <button id="btn-send" class="round-btn send" aria-label="Send" title="Send (Enter)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+          </button>
+          <button id="btn-stop" class="round-btn stop hidden" aria-label="Stop generating" title="Stop generating">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none" /></svg>
+          </button>
+        </div>
+        <div id="hints" class="hints"></div>
+      </footer>
+
+      <div id="grip" aria-hidden="true"></div>
+    </div>
+
+    <div id="lightbox" class="lightbox"><img id="lightboxImg" alt="Captured screen" /></div>
+
+    <script src="../vendor/katex/katex.min.js"></script>
+    <script src="./markdown.js"></script>
+    <script src="./overlay.js"></script>
+  </body>
+</html>

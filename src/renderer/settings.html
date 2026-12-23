@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Cheshire Settings</title>
+    <link rel="stylesheet" href="./settings.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="side">
+        <div class="side-brand">
+          <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="1" y="1" width="30" height="30" rx="9" fill="#0c1526" stroke="#2c4472" />
+            <path d="M5 16.4c3.4-5.2 7.9-7.8 11-7.8s7.6 2.6 11 7.8c-3.4 4.6-7.9 6.9-11 6.9s-7.6-2.3-11-6.9Z" fill="#e8f3ff" />
+            <circle cx="16.6" cy="16.2" r="4.9" fill="#1ec8ea" />
+            <circle cx="16.6" cy="16.2" r="2.3" fill="#081120" />
+            <circle cx="15.1" cy="14.7" r="1" fill="#ffffff" />
+          </svg>
+          <div>
+            <div class="brand-name">Cheshire</div>
+            <div class="brand-sub">Settings</div>
+          </div>
+        </div>
+        <nav id="nav">
+          <button class="nav-item active" data-section="provider">AI Provider</button>
+          <button class="nav-item" data-section="prompts">Prompts</button>
+          <button class="nav-item" data-section="shortcuts">Shortcuts</button>
+          <button class="nav-item" data-section="appearance">Appearance &amp; Behavior</button>
+          <button class="nav-item" data-section="about">About</button>
+        </nav>
+        <div class="side-foot">Unlimited · local-first<br /><span id="side-version">v1.1.2</span></div>
+      </aside>
+
+      <div class="main">
+        <div class="scroll" id="scroll">
+          <!-- ============ PROVIDER ============ -->
+          <section class="section active" data-section="provider">
+            <h1>AI Provider</h1>
+            <p class="lead">
+              Cheshire talks straight to the model you choose — no account, no monthly answer cap. Point it at Ollama (this PC or your home server) for truly unlimited use, or plug in any API key you already have.
+            </p>
+
+            <div class="card">
+              <div class="field">
+                <label for="p-type">Provider</label>
+                <select id="p-type">
+                  <option value="ollama">Ollama — local or self-hosted (unlimited, free)</option>
+                  <option value="openai">OpenAI-compatible API (OpenAI, OpenRouter, Groq, Gemini, LM Studio…)</option>
+                  <option value="anthropic">Anthropic — Claude API</option>
+                </select>
+              </div>
+
+              <div class="provider-block" data-provider="ollama">
+                <div class="field">
+                  <label for="p-ollamaUrl">Ollama URL</label>
+                  <input id="p-ollamaUrl" type="text" placeholder="http://127.0.0.1:11434" spellcheck="false" />
+                  <div class="hint">On another machine (e.g. your Ubuntu box): <code>http://server-ip:11434</code> — start Ollama there with <code>OLLAMA_HOST=0.0.0.0</code>.</div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="p-model">Model</label>
+                <div class="inline">
+                  <input id="p-model" type="text" list="modelList" placeholder="qwen2.5vl:3b" spellcheck="false" />
+                  <button id="btn-load-models" class="btn ghost" type="button">Load Ollama models</button>
+                </div>
+                <datalist id="modelList"></datalist>
+                <div id="model-chips" class="chips"></div>
+                <div id="model-status" class="hint"></div>
+                <div class="hint">
+                  Screenshots need a <b>vision</b> model. Good picks for Ollama: <code>qwen2.5vl:3b</code>, <code>gemma3:4b</code>, <code>moondream</code>, <code>llava</code>. Pull one with <code>ollama pull qwen2.5vl:3b</code>.
+                </div>
+              </div>
+
+              <div class="provider-block" data-provider="openai">
+                <div class="field">
+                  <label for="p-openaiBaseUrl">Base URL</label>
+                  <input id="p-openaiBaseUrl" type="text" placeholder="https://api.openai.com/v1" spellcheck="false" />
+                  <div class="hint">Examples: <code>https://api.openai.com/v1</code> · <code>https://openrouter.ai/api/v1</code> · <code>https://generativelanguage.googleapis.com/v1beta/openai</code> · <code>https://api.groq.com/openai/v1</code></div>
+                </div>
+                <div class="field">
+                  <label for="p-openaiApiKey">API key</label>
+                  <input id="p-openaiApiKey" type="password" placeholder="sk-…" spellcheck="false" autocomplete="off" />
+                  <div class="hint">Stored only on this PC — encrypted with the OS keystore (Windows DPAPI / macOS Keychain / Linux keyring) when one is available.</div>
+                </div>
+              </div>
+
+              <div class="provider-block" data-provider="anthropic">
+                <div class="field">
+                  <label for="p-anthropicBaseUrl">Base URL</label>
+                  <input id="p-anthropicBaseUrl" type="text" placeholder="https://api.anthropic.com" spellcheck="false" />
+                </div>
+                <div class="field">
+                  <label for="p-anthropicApiKey">API key</label>
+                  <input id="p-anthropicApiKey" type="password" placeholder="sk-ant-…" spellcheck="false" autocomplete="off" />
+                  <div class="hint">Stored only on this PC — encrypted with the OS keystore when one is available.</div>
+                </div>
+              </div>
+
+              <div class="grid2">
+                <div class="field">
+                  <label for="p-temperature">Temperature</label>
+                  <input id="p-temperature" type="number" min="0" max="2" step="0.1" />
+                </div>
+                <div class="field">
+                  <label for="p-maxTokens">Max reply tokens</label>
+                  <input id="p-maxTokens" type="number" min="64" max="32000" step="64" />
+                </div>
+              </div>
+
+              <div class="test-row">
+                <button id="btn-test" class="btn primary" type="button">Test connection</button>
+                <span id="test-result" class="test-result"></span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ PROMPTS ============ -->
+          <section class="section" data-section="prompts">
+            <h1>Prompts</h1>
+            <p class="lead">
+              Each prompt is a standing instruction with its own shortcut. Press the shortcut anywhere and Cheshire captures the screen, sends it with the prompt, and streams the answer back into the overlay.
+            </p>
+            <div id="prompt-list" class="prompt-list"></div>
+            <button id="btn-add-prompt" class="btn ghost" type="button">+ Add prompt</button>
+          </section>
+
+          <!-- ============ SHORTCUTS ============ -->
+          <section class="section" data-section="shortcuts">
+            <h1>Shortcuts</h1>
+            <p class="lead">
+              Click a shortcut button, then press the key combination you want. Press <kbd>Esc</kbd> to cancel or <kbd>Backspace</kbd> to clear. Prompts have their own shortcuts on the Prompts tab.
+            </p>
+            <div class="card">
+              <div id="hotkey-list" class="hotkey-list"></div>
+            </div>
+            <p class="hint pad">
+              Linux note: global shortcuts need an X11 session (Xorg). Under Wayland, Electron cannot register system-wide hotkeys; log into “Ubuntu on Xorg” / “Plasma (X11)” instead. On Windows/macOS, “invisible during screen share” uses OS content protection; on Linux the overlay briefly hides itself the moment it takes the screenshot instead.
+            </p>
+          </section>
+
+          <!-- ============ APPEARANCE ============ -->
+          <section class="section" data-section="appearance">
+            <h1>Appearance &amp; Behavior</h1>
+
+            <div class="card">
+              <div class="field">
+                <label for="a-interactive">Overlay opacity — interactive <span class="val" id="v-interactive">95%</span></label>
+                <input id="a-interactive" type="range" min="0.2" max="1" step="0.01" />
+              </div>
+              <div class="field">
+                <label for="a-clickthrough">Overlay opacity — click-through <span class="val" id="v-clickthrough">65%</span></label>
+                <input id="a-clickthrough" type="range" min="0.1" max="1" step="0.01" />
+                <div class="hint">Click-through mode lets your mouse pass through the overlay to whatever is underneath — handy during quizzes without hiding the panel. Toggle with the shortcut on the Shortcuts tab.</div>
+              </div>
+              <div class="field">
+                <label for="a-language">Answer language</label>
+                <select id="a-language">
+                  <option value="auto">Auto — same language as the screen / question</option>
+                  <option>English</option>
+                  <option>Spanish</option>
+                  <option>French</option>
+                  <option>German</option>
+                  <option>Portuguese</option>
+                  <option>Italian</option>
+                  <option>Dutch</option>
+                  <option>Chinese (Simplified)</option>
+                  <option>Japanese</option>
+                  <option>Korean</option>
+                  <option>Hindi</option>
+                  <option>Arabic</option>
+                  <option>Russian</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="a-history">Conversation memory (messages sent to the model)</label>
+                <input id="a-history" type="number" min="2" max="40" step="2" />
+              </div>
+              <div class="field">
+                <label for="a-custom">Custom instructions</label>
+                <textarea id="a-custom" rows="4" placeholder="e.g. Keep answers under 3 sentences. Prefer SI units. Show the final answer in bold first."></textarea>
+                <div class="hint">Appended to the system prompt for every capture and follow-up.</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ ABOUT ============ -->
+          <section class="section" data-section="about">
+            <h1>About</h1>
+            <p class="lead">Cheshire is an invisible AI screen companion — press a shortcut, get an answer only you can see.</p>
+            <div class="card about-card">
+              <div class="kv"><span>Version</span><b id="about-version">1.1.2</b></div>
+              <div class="kv"><span>Platform</span><b id="about-platform">—</b></div>
+              <div class="kv"><span>Config file</span><b id="about-config" class="mono">—</b></div>
+              <div class="kv"><span>API keys at rest</span><b id="about-secrets">—</b></div>
+              <div class="kv"><span>Runtime</span><b id="about-runtime">—</b></div>
+            </div>
+            <div class="card">
+              <h3>What it does</h3>
+              <ul class="bullets">
+                <li>Global shortcuts grab a screenshot of the display you're looking at and stream the model's answer into a floating overlay.</li>
+                <li>The overlay uses OS content protection on Windows and macOS, so it stays out of Zoom / Teams / Meet shares, recordings and other apps' screenshots.</li>
+                <li>Click-through mode passes clicks to the app underneath; the overlay dims and becomes a pure heads-up display.</li>
+                <li>Follow-up chat keeps the latest captures in context; history is saved locally (text only — screenshots are never written to disk).</li>
+                <li>Everything goes directly from this PC to the provider you configure. No Cheshire servers, no telemetry, no monthly answer limit.</li>
+                <li>API keys are encrypted at rest with the OS keystore (Windows DPAPI / macOS Keychain / Linux keyring when available).</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Default shortcuts</h3>
+              <div id="about-hotkeys" class="about-hotkeys"></div>
+            </div>
+            <div class="card">
+              <h3>Reset</h3>
+              <p class="hint" style="margin: 0 0 10px">Restore every setting — provider, prompts, shortcuts, appearance — to the built-in defaults. Your conversation history is not touched.</p>
+              <button id="btn-reset-config" class="btn danger" type="button">Reset all settings to defaults</button>
+            </div>
+          </section>
+        </div>
+
+        <footer class="savebar">
+          <div id="save-status" class="save-status"></div>
+          <button id="btn-close" class="btn ghost" type="button">Close</button>
+          <button id="btn-save" class="btn primary" type="button">Save changes</button>
+        </footer>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="./settings.js"></script>
+  </body>
+</html>
