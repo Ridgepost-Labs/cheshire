@@ -151,7 +151,7 @@ tests/
   test-markdown.js     markdown/math renderer checks
   test-security.js     XSS/config-validation/source-hygiene checks
   hotkey-probe.js      lists which accelerators are free on this PC
-  quiz-sample.html     sample practice page for trying a capture
+  practice-sample.html sample practice page for trying a capture
 ```
 
 Config and conversations live in:
