@@ -52,7 +52,7 @@ On first launch the overlay appears in the top-right corner. Open **Settings** (
 **Local Ollama**
 
 ```bash
-ollama pull qwen2.5vl:3b     # vision model, good at quizzes/screenshots (~3 GB)
+ollama pull qwen2.5vl:3b     # vision model, good at reading text in screenshots (~3 GB)
 # smaller / faster alternatives: gemma3:4b, moondream, llava
 ```
 
@@ -151,7 +151,7 @@ tests/
   test-markdown.js     markdown/math renderer checks
   test-security.js     XSS/config-validation/source-hygiene checks
   hotkey-probe.js      lists which accelerators are free on this PC
-  quiz-sample.html     sample quiz page for trying a capture
+  quiz-sample.html     sample practice page for trying a capture
 ```
 
 Config and conversations live in:
@@ -183,6 +183,17 @@ node tests/hotkey-probe.js Control+Shift+S Control+Shift+Space   # see which com
 - **No hooks, no keyloggers, no shell-outs** — only Electron's official global-shortcut and screen-capture APIs, used when you press the shortcut or click capture. The shipped app has zero runtime npm dependencies.
 
 Details and how to report a vulnerability: [SECURITY.md](SECURITY.md). Privacy policy: [PRIVACY.md](PRIVACY.md).
+
+## Responsible use
+
+**Cheshire is provided for lawful use and for education. It is not made or offered for cheating.**
+
+- Do not use it to cheat on an exam, test, assignment, certification or competition, or in an interview, class or workplace where the rules do not allow this kind of help.
+- Do not use it to get around proctoring or monitoring software.
+- The overlay stays out of screen shares for your privacy, not to hide help you are required to disclose.
+- **If you misuse it anyway, that is your choice and your responsibility.** To the fullest extent the law allows, Ridgepost Labs accepts no responsibility for misuse or for what follows from it. In some places, helping someone cheat is an offence.
+
+These notes do not change your rights under the [MIT License](LICENSE). Full terms: <https://ridgepost-labs.net/terms.html#use>.
 
 ## Relationship to ScreenHelp
 
